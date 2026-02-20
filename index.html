@@ -125,6 +125,7 @@
 <script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
 // Conexão configurada para a LOJA ANJJ
 const SB_URL = "https://tjvscfmvhbhoirtasgae.supabase.co";
 const SB_KEY = "sb_publishable_fwcg-rT2Tvtyx5YnAMwBoA_ZL09xdQG";
@@ -132,6 +133,22 @@ const _supabase = supabase.createClient(SB_URL, SB_KEY);
 
 const WHATSAPP_NUMBER = '5581997512217';
 
+// FUNÇÃO FETCHDATA CORRIGIDA (Mantendo nomes originais para o resto do script)
+async function fetchData() {
+    const { data, error } = await _supabase
+        .from('produtos')
+        .select('*')
+        .eq('Availability', 'show'); // Filtra apenas o que deve aparecer
+
+    if (error) {
+        console.error("Erro ao buscar dados:", error);
+        return [];
+    }
+    
+    // Se no seu banco as colunas estão com nomes diferentes (ex: nome, preco), 
+    // ajuste o lado esquerdo abaixo. Se estão como o CSV, deixe assim:
+    return data; 
+}
 const colorMap = {
     'azul': 'blue', 'vermelho': 'red', 'verde': 'green', 'amarelo': 'yellow', 'preto': 'black',
     'branco': 'white', 'cinza': 'gray', 'rosa': 'pink', 'laranja': 'orange', 'roxo': 'purple',
@@ -476,6 +493,7 @@ init();
 </div>
 </body>
 </html>
+
 
 
 
